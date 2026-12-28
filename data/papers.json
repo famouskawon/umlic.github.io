@@ -1,5 +1,23 @@
 [
   {
+    "slug": "CPR",
+    "name": "CPR",
+    "title": "CPR: Reviving Hard-Task Learning in Multi-Task Reinforcement Learning",
+    "authors": "Kawon Lee · Sanghyeon Lee · Seungyul Han",
+    "venue": "ICLR 2027",
+    "category": "Multi-task learning",
+    "summary": "Use the shared critic’s prediction errors to recover learning on difficult tasks in a multi-task policy.",
+    "paper": "https://openreview.net/forum?id=RJFg8cPbL0",
+    "source": "https://openreview.net/forum?id=RJFg8cPbL0",
+    "page": "papers/CPR/",
+    "aliases": [
+      "상현",
+      "Sanghyun Lee",
+      "Cross-level Progress Recovery",
+      "Meta-World"
+    ]
+  },
+  {
     "slug": "FIM",
     "name": "FIM",
     "title": "Focusing Influence Mechanism for Multi-Agent Reinforcement Learning",
@@ -8,7 +26,7 @@
     "category": "Cooperative learning",
     "summary": "Focus on under-explored state dimensions and sustain collective influence to improve coordinated exploration under sparse rewards.",
     "paper": "FIM/assets/FIM_paper.pdf",
-    "source": "https://mllab.unist.ac.kr/publications/",
+    "source": "https://mllab.unist.ac.kr/mllab/members/publications.do",
     "code": "https://github.com/yisak9101/FIM",
     "page": "FIM/"
   },
@@ -20,8 +38,8 @@
     "venue": "NeurIPS 2026",
     "category": "Planning & control",
     "summary": "Research on offline goal-conditioned reinforcement learning and the challenge of reaching long-horizon goals.",
-    "paper": "https://mllab.unist.ac.kr/publications/",
-    "source": "https://mllab.unist.ac.kr/publications/",
+    "paper": "https://mllab.unist.ac.kr/mllab/members/publications.do",
+    "source": "https://mllab.unist.ac.kr/mllab/members/publications.do",
     "page": "papers/BGP/"
   },
   {

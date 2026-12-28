@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CPR: Reviving Hard-Task Learning in Multi-Task Reinforcement Learning · UNIST MLIC</title>
+  <meta name="description" content="Cross-level Progress Recovery uses the shared critic’s prediction errors to improve learning on difficult tasks in a multi-task policy.">
+  <meta name="theme-color" content="#113d46">
+  <meta property="og:title" content="CPR: Reviving Hard-Task Learning in Multi-Task Reinforcement Learning">
+  <meta property="og:description" content="Explore the method, task episodes and Meta-World results from UNIST MLIC’s CPR project.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://umlic.github.io/papers/CPR/">
+  <link rel="canonical" href="https://umlic.github.io/papers/CPR/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="cpr.css">
+  <script src="assets/data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="container nav" aria-label="Main navigation">
+    <a class="wordmark" href="../../"><span class="mark" aria-hidden="true">M</span><span>MLIC<span class="wordmark-sub">UNIST</span></span></a>
+    <div class="nav-links">
+      <a href="../../#research">Research</a>
+      <a href="../../#projects">Publications</a>
+      <a href="https://mllab.unist.ac.kr/" target="_blank" rel="noopener">Lab website <span aria-hidden="true">↗</span></a>
+    </div>
+  </nav>
+</header>
+<main class="container project-detail cpr" id="main">
+  <a class="breadcrumb" href="../../#projects">← All publications</a>
+  <p class="eyebrow">Multi-task learning <span class="feature-venue">ICLR 2027</span></p>
+  <h1>CPR: Reviving Hard-Task Learning in Multi-Task Reinforcement Learning</h1>
+  <p class="detail-authors">Kawon Lee<sup>*</sup> · Sanghyeon Lee<sup>*</sup> · Seungyul Han<sup>†</sup></p>
+  <p class="detail-affiliation">UNIST · Machine Learning &amp; Intelligent Control Lab<br>* Equal contribution · † Corresponding author</p>
+  <div class="project-actions">
+    <a class="button" href="https://openreview.net/forum?id=RJFg8cPbL0" target="_blank" rel="noopener">Paper on OpenReview <span aria-hidden="true">↗</span></a>
+    <a class="text-link" href="#demo">Explore task episodes <span aria-hidden="true">↓</span></a>
+  </div>
+
+  <section class="detail-summary" aria-labelledby="overview-title">
+    <p class="eyebrow">Research overview</p>
+    <div>
+      <h2 id="overview-title">Recover learning on difficult tasks with the signals a shared critic already produces.</h2>
+      <p>Multi-task agents can plateau early on harder tasks while continuing to train on easier ones. Cross-level Progress Recovery (CPR) estimates the upper expectile of signed temporal-difference errors at each state, which we call XTD. It uses that signal to reduce interference between tasks and give informative transitions more weight within each task.</p>
+    </div>
+  </section>
+
+  <section class="cpr-section" id="demo" aria-labelledby="demo-title">
+    <div class="cpr-section-heading">
+      <div><h2 id="demo-title">Inside a successful episode</h2><p>Explore four snapshots from each Meta-World MT10 task.</p></div>
+      <button class="text-link" id="watch" type="button" aria-haspopup="dialog">Watch the walkthrough <span aria-hidden="true">↗</span></button>
+    </div>
+    <div class="task-panel">
+      <div class="task-controls">
+        <label for="task">Meta-World task</label>
+        <select id="task"></select>
+        <div class="picker">
+          <button class="square" type="button" data-dir="-1" aria-label="Previous task">←</button>
+          <span id="taskNumber" aria-live="polite"></span>
+          <button class="square" type="button" data-dir="1" aria-label="Next task">→</button>
+        </div>
+      </div>
+      <p id="insight" aria-live="polite"></p>
+      <div class="frames" id="frames"></div>
+      <noscript>
+        <img class="task-still" src="assets/frames/pick-place-2.jpeg" width="300" height="300" alt="The robot gripper closes around a red cylinder on the Pick and Place task.">
+        <p>Enable JavaScript to switch tasks and enlarge individual frames.</p>
+        <a href="assets/cpr.mp4">Watch the walkthrough</a>
+      </noscript>
+    </div>
+    <p class="figure-note">Figure F.2 · High XTD signals that an outcome may be better than the critic predicted.</p>
+  </section>
+
+  <section class="cpr-section" id="method" aria-labelledby="method-title">
+    <div class="cpr-section-heading"><div><h2 id="method-title">How CPR uses XTD</h2><p>One signal controls how the shared critic learns across tasks and within each task.</p></div></div>
+    <div class="method-grid">
+      <article>
+        <h3>Inter-task dropout</h3>
+        <p>When a task earns high returns and its XTD falls from its peak, CPR increases dropout in the critic on that task. This limits further specialization on skills the agent already performs well.</p>
+      </article>
+      <article>
+        <h3>Intra-task prioritization</h3>
+        <p>CPR increases the critic-loss weight of transitions with higher XTD. It normalizes the weights within each task, shifting emphasis toward the most informative moments.</p>
+      </article>
+    </div>
+    <details><summary>Component ablation on MT10</summary><p>Full CPR reaches 97.0% mean success. Removing inter-task dropout reduces it to 88.9%. Removing intra-task prioritization reduces it to 81.5%. See Table 3 in the paper.</p></details>
+  </section>
+
+  <section class="cpr-section" id="results" aria-labelledby="results-title">
+    <div class="cpr-section-heading"><div><h2 id="results-title">Results on Meta-World</h2><p>Compare mean success across five seeds without resetting network parameters.</p></div></div>
+    <div class="metrics" id="metrics" role="group" aria-label="Benchmark"></div>
+    <div class="chart">
+      <div class="chart-lead"><strong id="score"></strong><h3 id="keyResult" aria-live="polite"></h3><p id="explanation"></p></div>
+      <div id="bars" role="list" aria-label="Mean success with standard deviation by method"></div>
+    </div>
+    <noscript><p>Without parameter resets, CPR reaches 97.0% mean success on MT10. Download the benchmark results below for the full comparison.</p></noscript>
+    <div class="cpr-notes">
+      <details><summary>Training with parameter resets</summary><p>With parameter resets, CPR reaches 99.1% on MT10 and 74.6% on MT50. HyMTRL reaches 77.6% on MT50. See Table 2 in the paper for all four methods.</p></details>
+      <details><summary>Limits on the hardest tasks</summary><p>CPR averages 34.5% on its lowest 20 MT50 tasks and 0.5% on its lowest ten. If a useful experience never occurs, CPR cannot give it additional weight. Because CPR ranks tasks by return, large differences in reward scale can also affect the ranking.</p></details>
+    </div>
+    <figure class="curves">
+      <a href="assets/mt10.png" id="openCurves" aria-label="Enlarge all ten learning curves" aria-haspopup="dialog">
+        <img width="2396" height="754" src="assets/mt10.png" loading="lazy" alt="Meta-World MT10 learning curves. CPR is the orange curve. On pick-place it rises above 75%, while on drawer-close most methods converge near 100%.">
+      </a>
+      <figcaption class="figure-note">Figure E.1 · Success rate over 20 million training steps on MT10.</figcaption>
+    </figure>
+  </section>
+
+  <section class="cpr-section resources" id="resources" aria-labelledby="resources-title">
+    <h2 id="resources-title">Research resources</h2>
+    <div class="resource-links">
+      <a href="https://openreview.net/forum?id=RJFg8cPbL0" target="_blank" rel="noopener">Paper on OpenReview <span aria-hidden="true">↗</span></a>
+      <a href="assets/results.csv" download>Benchmark results <span>CSV</span></a>
+      <a href="assets/trajectories.csv" download>MT10 frame measurements <span>CSV</span></a>
+    </div>
+  </section>
+</main>
+<footer class="container footer">
+  <div><a class="footer-brand" href="../../">UNIST MLIC</a><p>Machine Learning &amp; Intelligent Control Lab.</p></div>
+  <div class="footer-links"><a href="../../#projects">All publications</a><a href="https://github.com/umlic">GitHub ↗</a></div>
+</footer>
+
+<dialog class="cpr-dialog" id="curveZoom" aria-labelledby="curveTitle">
+  <div class="dialog-top"><strong id="curveTitle">Figure E.1 · MT10 learning curves</strong><button class="square close" type="button" aria-label="Close">×</button></div>
+  <div class="pan" tabindex="0" role="group" aria-label="Scrollable learning curves"><img width="2396" height="754" src="assets/mt10.png" loading="lazy" alt="Success rates across training for all ten Meta-World MT10 tasks. CPR is shown in orange."></div>
+</dialog>
+<dialog class="cpr-dialog" id="movie" aria-labelledby="filmTitle">
+  <div class="dialog-top"><strong id="filmTitle">Three MT10 tasks in keyframes</strong><button class="square close" type="button" aria-label="Close">×</button></div>
+  <video controls preload="none" playsinline src="assets/cpr.mp4" aria-describedby="film-description"></video>
+  <p id="film-description">Selected frames from Figure F.2. The timing of the slides is for explanation.</p>
+</dialog>
+<dialog class="cpr-dialog" id="zoom" aria-labelledby="zoomTitle">
+  <div class="dialog-top"><strong id="zoomTitle"></strong><button class="square close" type="button" aria-label="Close">×</button></div>
+  <img id="zoomImg" alt="">
+  <div class="zoom-bottom">
+    <button class="square" type="button" data-frame="-1" aria-label="Previous frame">←</button><span id="frameInfo" aria-live="polite"></span><button class="square" type="button" data-frame="1" aria-label="Next frame">→</button>
+  </div>
+</dialog>
+</body>
+</html>

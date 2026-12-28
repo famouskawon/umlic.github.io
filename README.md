@@ -1,13 +1,14 @@
 # UNIST MLIC research website
 
-Homepage: https://unistmlic.github.io/
-FIM project: https://unistmlic.github.io/FIM/
+Homepage: https://umlic.github.io/
+FIM project: https://umlic.github.io/FIM/
+CPR project: https://umlic.github.io/papers/CPR/
 
-Static GitHub Pages site, published automatically from the root of `main` in `unistmlic/unistmlic.github.io`. No package installation or build step is required. Preserve `.nojekyll`.
+Static GitHub Pages site, published automatically from the root of `main` in `umlic/umlic.github.io`. No package installation or build step is required. Preserve `.nojekyll`.
 
 ## GitHub 웹에서 수정하기
 
-`unistmlic` 계정 또는 이 저장소의 쓰기 권한을 받은 계정으로 수정할 수 있습니다.
+`umlic` 계정 또는 이 저장소의 쓰기 권한을 받은 계정으로 수정할 수 있습니다.
 
 1. 수정할 파일을 열고 연필 아이콘(Edit this file)을 누릅니다.
 2. 내용을 수정한 뒤 `Commit changes`로 `main`에 저장합니다.
@@ -35,7 +36,9 @@ Static GitHub Pages site, published automatically from the root of `main` in `un
 
 ## 수록 범위
 
-공식 MLIC Publications 페이지를 2026-10-21 기준으로 대조했습니다. KAIST 공동연구를 제외한 연구실 논문 12편을 수록합니다: FIM, BGP, MARBO, IBAL, LMAC, SISL, SSE, S2Q, WALL, TAVT, EPQ, FoX. 학술지·워크숍 논문은 공식 목록에서 이 범위에 해당하는 항목이 없습니다. 이 디렉터리는 논문 목록이며 특허는 포함하지 않습니다.
+공식 MLIC Publications 페이지를 2026-10-21 기준으로 대조했습니다. KAIST 공동연구를 제외한 연구실 논문 12편을 대조했습니다: FIM, BGP, MARBO, IBAL, LMAC, SISL, SSE, S2Q, WALL, TAVT, EPQ, FoX. 학술지·워크숍 논문은 공식 목록에서 이 범위에 해당하는 항목이 없습니다. 이 디렉터리는 논문 목록이며 특허는 포함하지 않습니다.
+
+CPR은 ICLR 2027 논문으로 별도 추가했습니다.
 
 연구 방향은 공식 홈페이지의 네 분야를 따릅니다: LLM-based Decision Making, Physical Intelligence, Core Reinforcement Learning, Applied Reinforcement Learning.
 

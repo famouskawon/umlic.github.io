@@ -1,7 +1,7 @@
 # FIM project page
 
-Canonical URL: https://unistmlic.github.io/FIM/
-This folder belongs under `FIM/` in the `unistmlic/unistmlic.github.io` lab website repository.
+Canonical URL: https://umlic.github.io/FIM/
+This folder belongs under `FIM/` in the `umlic/umlic.github.io` lab website repository.
 
 `assets/FIM_paper.pdf` is the clean camera-ready manuscript updated on 2026-10-21. All four manuscript URLs and their clickable targets (pages 1, 17, 35, and 38) point to https://unistmlic.github.io/FIM/. The implementation is available at https://github.com/yisak9101/FIM. Both Code links in `index.html` point to that public repository.
 
